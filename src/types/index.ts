@@ -37,7 +37,7 @@ export interface Review {
   ai_strengths?: string[] | null;
   ai_improvements?: string[] | null;
   ai_goals?: string[] | null;
-  status: ReviewStatus;
+  status?: ReviewStatus;
   created_at: string;
   updated_at: string;
 }
