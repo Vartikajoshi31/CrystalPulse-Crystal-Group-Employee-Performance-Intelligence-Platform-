@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
@@ -42,7 +42,7 @@ const DIMENSIONS = [
   },
 ];
 
-export default function MonthlyReviewPage() {
+function MonthlyReviewContent() {
   const { user } = useAuth();
   const searchParams = useSearchParams();
   const preselectedEmployee = searchParams.get("employeeId") ?? "";
@@ -498,5 +498,19 @@ export default function MonthlyReviewPage() {
         )}
       </div>
     </AppShell>
+  );
+}
+
+export default function MonthlyReviewPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
+          Loading review workspace...
+        </div>
+      }
+    >
+      <MonthlyReviewContent />
+    </Suspense>
   );
 }
