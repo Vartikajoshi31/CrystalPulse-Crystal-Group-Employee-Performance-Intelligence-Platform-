@@ -112,6 +112,7 @@ export default function ManagerDashboardPage() {
       return {
         ...emp,
         latest_score: latest ? Number(latest.overall_score) : null,
+        previous_score: empReviews[1] ? Number(empReviews[1].overall_score) : null,
         last_review_date: latest ? latest.review_month.slice(0, 7) : null,
         review_status: completedThisMonth ? "Completed" : "Pending",
         reviews_count: empReviews.length,
